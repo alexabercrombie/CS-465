@@ -1,4 +1,4 @@
-<div class="card" style="width: 16rem;">
+<div class="card h-100">
   <div class="card-header">{{ trip.name }}</div>
   <img src="assets/images/{{ trip.image }}" alt="trip thumbnail" class="card-img-top">
   <div class="card-body">
@@ -7,5 +7,8 @@
       {{ trip.length }} only {{ trip.perPerson | currency:'USD':'symbol' }} per person
     </p>
     <p class="card-text" [innerHTML]="trip.description"></p>
+  </div>
+  <div class="card-footer" *ngIf="isLoggedIn()">
+    <button type="button" class="btn btn-info" (click)="editTrip(trip)">Edit Trip</button>
   </div>
 </div>

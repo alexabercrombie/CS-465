@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card';
 import { TripData } from '../services/trip-data';
+import { AuthenticationService } from '../services/authentication';
 import { Trip } from '../models/trip';
 
 @Component({
@@ -18,6 +19,7 @@ export class TripListingComponent implements OnInit {
 
   constructor(
     private tripDataService: TripData,
+    private authenticationService: AuthenticationService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
@@ -39,6 +41,10 @@ export class TripListingComponent implements OnInit {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   public addTrip(): void {
